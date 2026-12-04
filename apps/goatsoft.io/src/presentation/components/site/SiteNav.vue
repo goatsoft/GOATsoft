@@ -15,6 +15,7 @@ function closeMenu() {
 
 const links = [
   { label: 'Projects', href: '#projects' },
+  { label: 'Roblox', href: '#roblox' },
   { label: 'About', href: '#about' },
   { label: 'Open source', href: '#open-source' },
 ]
@@ -40,6 +41,9 @@ const links = [
 
         <div class="flex items-center gap-1.5">
           <AppearanceToggle class="hidden sm:inline-flex" />
+          <Button variant="ghost" size="icon" as="a" :href="organisation.youtubeUrl" target="_blank" rel="noopener" aria-label="GOATsoft on YouTube" class="hidden md:inline-flex">
+            <Icon name="simple-icons:youtube" />
+          </Button>
           <Button variant="ghost" size="icon" as="a" :href="organisation.githubUrl" target="_blank" rel="noopener" aria-label="GOATsoft on GitHub" class="hidden md:inline-flex">
             <Icon name="simple-icons:github" />
           </Button>
@@ -62,7 +66,7 @@ const links = [
         class="glass absolute inset-x-4 top-full mt-2 flex flex-col gap-1 rounded-2xl p-2 shadow-ink md:hidden"
       >
         <a
-          v-for="l in [...links, { label: 'GitHub', href: organisation.githubUrl }]" :key="l.href" :href="l.href"
+          v-for="l in [...links, { label: 'YouTube', href: organisation.youtubeUrl }, { label: 'GitHub', href: organisation.githubUrl }]" :key="l.href" :href="l.href"
           class="flex min-h-12 touch-manipulation items-center rounded-xl px-4 py-3 text-base text-foreground focus-visible:outline-2 focus-visible:outline-ring active:glass-hover"
           @click="open = false"
         >{{ l.label }}</a>

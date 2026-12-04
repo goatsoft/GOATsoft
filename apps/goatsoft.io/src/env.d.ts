@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+/// <reference types="@goatsoft/aurora-unplugin/client" />
 interface ImportMetaEnv {
   /** GitHub organisation whose public repositories feed the showcase. */
   readonly VITE_GITHUB_ORG?: string

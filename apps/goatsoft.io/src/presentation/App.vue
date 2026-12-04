@@ -14,6 +14,7 @@ useAppearance()
         <HeroSection />
         <div class="relative">
           <ProjectsSection />
+          <RobloxSection />
           <AboutSection />
           <OpenSourceSection />
         </div>

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://aurora.goatsoft.io/schema/v1.json",
+  "format": "aurora",
+  "version": 1,
+  "name": "GOATsoft Ambient Day",
+  "palette": [
+    "oklch(0.93 0.035 235)",
+    "oklch(0.96 0.02 225)",
+    "oklch(0.98 0.008 240)",
+    "oklch(0.84 0.075 235)",
+    "oklch(0.90 0.05 220)",
+    "oklch(0.98 0.01 210)"
+  ],
+  "layers": [
+    {
+      "type": "linear-gradient",
+      "colors": [0, 1, 2],
+      "params": {
+        "angle": 180,
+        "stops": 3
+      }
+    },
+    {
+      "type": "clouds",
+      "colors": [3, 4, 5],
+      "params": {
+        "sky": 0,
+        "coverage": 0.3,
+        "scale": 1.7,
+        "speed": 0.14,
+        "light": 0.72,
+        "softness": 0.8,
+        "seed": 17
+      }
+    }
+  ]
+}

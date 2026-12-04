@@ -17,6 +17,8 @@
     "check": "npm run build && npm run test && npm run lint:prose"
   },
   "dependencies": {
+    "@goatsoft/aurora": "^0.4.0",
+    "@goatsoft/aurora-vue": "^0.4.0",
     "@regle/schemas": "^1.29.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -26,6 +28,7 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@goatsoft/aurora-unplugin": "^0.4.0",
     "@iconify-json/hugeicons": "^1.2.35",
     "@iconify-json/simple-icons": "^1.2.96",
     "@tailwindcss/vite": "^4.3.3",

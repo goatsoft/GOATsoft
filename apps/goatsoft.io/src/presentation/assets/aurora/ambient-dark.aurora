@@ -1,0 +1,39 @@
+{
+  "$schema": "https://aurora.goatsoft.io/schema/v1.json",
+  "format": "aurora",
+  "version": 1,
+  "name": "GOATsoft Ambient Dark",
+  "palette": [
+    "oklch(0.11 0.02 265)",
+    "oklch(0.14 0.03 260)",
+    "oklch(0.12 0.025 270)",
+    "oklch(0.45 0.12 245)",
+    "oklch(0.42 0.13 285)",
+    "oklch(0.48 0.11 190)"
+  ],
+  "layers": [
+    {
+      "type": "linear-gradient",
+      "colors": [0, 1, 2],
+      "params": {
+        "angle": 180,
+        "stops": 3
+      }
+    },
+    {
+      "type": "curtain",
+      "blend": "screen",
+      "colors": [3, 4, 5],
+      "params": {
+        "intensity": 0.32,
+        "base": 0.5,
+        "height": 0.9,
+        "rays": 0.35,
+        "cover": 0.2,
+        "glow": 0.7,
+        "tilt": 0.1,
+        "seed": 17
+      }
+    }
+  ]
+}

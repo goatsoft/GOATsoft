@@ -1,9 +1,22 @@
 <script setup lang="ts">
 import { motion } from 'motion-v'
 import type { Project } from '@/domain/project/Project.ts'
+import lucyIcon from '@/presentation/assets/roblox/lucy-head.webp'
+import swiftHostsIcon from '@/presentation/assets/projects/swifthosts.png'
+import okLabIcon from '@/presentation/assets/projects/oklabcolorpicker.png'
 
 const props = defineProps<{ project: Project; index: number; featured?: boolean }>()
+const { appearance } = useBrand()
 const { reveal, touch } = useMotionPresets()
+
+const rasterIcon = computed(() => {
+  switch (props.project.slug) {
+    case 'lucy': return lucyIcon
+    case 'SwiftHosts': return swiftHostsIcon
+    case 'OKLabColorPicker': return okLabIcon
+    default: return undefined
+  }
+})
 
 const accent = computed(() => {
   switch (props.project.accent) {
@@ -26,14 +39,15 @@ const updated = computed(() => {
   return new Intl.DateTimeFormat('en-AU', { month: 'short', year: 'numeric' }).format(new Date(props.project.updatedAt))
 })
 
-// The latest-release page; GitHub redirects it to the newest tag.
-const downloadUrl = computed(() => (props.project.download ? `${props.project.repoUrl}/releases/latest` : undefined))
-
-// The project's website, surfaced as a quiet link under the description. The footer
-// only promotes a homepage as a "Visit" button when there's no download, so this keeps
-// the live site one click away for download projects (e.g. GOAT to goatapp.dev).
-const homepageLink = computed(() => (props.project.download ? props.project.homepageUrl : undefined))
-const homepageLabel = computed(() => homepageLink.value?.replace(/^https?:\/\//, '').replace(/\/+$/, ''))
+// Only show a Visit button when the project has its own external website (not this site or the repo itself).
+const visitUrl = computed(() => {
+  const url = props.project.homepageUrl?.trim()
+  if (!url) return undefined
+  const normalized = url.replace(/\/+$/, '').toLowerCase()
+  if (normalized === props.project.repoUrl.replace(/\/+$/, '').toLowerCase()) return undefined
+  if (normalized === 'https://goatsoft.io' || normalized === 'https://www.goatsoft.io' || normalized === 'https://goatsoft.github.io') return undefined
+  return url
+})
 </script>
 
 <template>
@@ -61,6 +75,18 @@ const homepageLabel = computed(() => homepageLink.value?.replace(/^https?:\/\//,
           <Icon name="gs:goat" aria-hidden="true" />
         </span>
         <span
+          v-else-if="project.slug === 'aurora'"
+          class="inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-foreground/5 ring-hair [&_svg]:size-8"
+        >
+          <Icon :name="appearance === 'dark' ? 'gs:aurora-dark' : 'gs:aurora-light'" aria-hidden="true" />
+        </span>
+        <span
+          v-else-if="rasterIcon"
+          class="inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-foreground/5 ring-hair"
+        >
+          <img :src="rasterIcon" :alt="`${project.name} icon`" class="size-full object-cover" loading="lazy" />
+        </span>
+        <span
           v-else
           class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground/10 text-foreground ring-hair [&_svg]:size-5"
         >
@@ -74,17 +100,6 @@ const homepageLabel = computed(() => homepageLink.value?.replace(/^https?:\/\//,
 
       <p class="mt-5 text-pretty text-muted-foreground" :class="featured ? 'text-base sm:text-lg' : 'text-sm'">{{ project.description }}</p>
 
-      <a
-        v-if="homepageLink"
-        :href="homepageLink"
-        target="_blank"
-        rel="noopener"
-        class="mt-3 inline-flex w-fit items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-      >
-        {{ homepageLabel }}
-        <Icon name="hugeicons:arrow-up-right-01" class="size-3.5" aria-hidden="true" />
-      </a>
-
       <ul v-if="project.topics.length" class="mt-4 flex flex-wrap gap-1.5" aria-label="Topics">
         <li v-for="t in project.topics.slice(0, 6)" :key="t" class="rounded-full px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground ring-hair">{{ t }}</li>
       </ul>
@@ -96,17 +111,11 @@ const homepageLabel = computed(() => homepageLink.value?.replace(/^https?:\/\//,
     </div>
 
     <div class="relative flex flex-wrap gap-2 border-t border-border/60 p-4" :class="featured ? 'md:w-64 md:flex-col md:flex-nowrap md:justify-center md:gap-3 md:border-l md:border-t-0 md:p-8' : ''">
-      <Button v-if="downloadUrl" as="a" :href="downloadUrl" target="_blank" rel="noopener" size="sm" class="flex-1 md:flex-none">
-        <Icon name="hugeicons:download-04" /> Download
-      </Button>
-      <Button v-else-if="project.homepageUrl" as="a" :href="project.homepageUrl" target="_blank" rel="noopener" size="sm" class="flex-1 md:flex-none">
+      <Button v-if="visitUrl" as="a" :href="visitUrl" target="_blank" rel="noopener" size="sm" class="flex-1 md:flex-none">
         <Icon name="hugeicons:arrow-up-right-01" /> Visit
       </Button>
-      <Button v-else as="a" :href="project.repoUrl" target="_blank" rel="noopener" size="sm" class="flex-1 md:flex-none">
-        <Icon name="simple-icons:github" /> Source
-      </Button>
-      <Button as="a" :href="project.repoUrl" target="_blank" rel="noopener" variant="outline" size="sm" class="flex-1 md:flex-none" aria-label="Star this repository on GitHub">
-        <Icon name="hugeicons:star" /> {{ project.stars }} <span class="hidden sm:inline">Star</span>
+      <Button as="a" :href="project.repoUrl" target="_blank" rel="noopener" :variant="visitUrl ? 'outline' : 'default'" size="sm" class="flex-1 shadow-none hover:shadow-none md:flex-none">
+        <Icon name="simple-icons:github" /> View on GitHub
       </Button>
     </div>
   </motion.article>

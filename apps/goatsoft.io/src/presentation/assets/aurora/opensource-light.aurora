@@ -1,0 +1,37 @@
+{
+  "$schema": "https://aurora.goatsoft.io/schema/v1.json",
+  "format": "aurora",
+  "version": 1,
+  "name": "GOATsoft Open Source Protocol Day",
+  "palette": [
+    "oklch(0.91 0.045 235)",
+    "oklch(0.94 0.035 260)",
+    "oklch(0.96 0.02 220)",
+    "oklch(0.94 0.02 230)",
+    "oklch(0.56 0.12 242)",
+    "oklch(0.42 0.13 255)"
+  ],
+  "layers": [
+    {
+      "type": "mesh-gradient",
+      "colors": [0, 1, 2, 0],
+      "params": {
+        "speed": 0.07
+      }
+    },
+    {
+      "type": "digital-rain",
+      "blend": "multiply",
+      "opacity": 0.22,
+      "colors": [3, 4, 5],
+      "params": {
+        "density": 18,
+        "speed": 0.12,
+        "trail": 0.25,
+        "rate": 0.75,
+        "glow": 0.35,
+        "seed": 31
+      }
+    }
+  ]
+}

@@ -29,6 +29,8 @@ import I_hugeicons_sparkles from '~icons/hugeicons/sparkles'
 import I_hugeicons_star from '~icons/hugeicons/star'
 import I_hugeicons_sun_03 from '~icons/hugeicons/sun-03'
 import I_simple_icons_github from '~icons/simple-icons/github'
+import I_simple_icons_roblox from '~icons/simple-icons/roblox'
+import I_simple_icons_youtube from '~icons/simple-icons/youtube'
 
 const components: Record<string, Component> = {
   'hugeicons:arrow-up-right-01': I_hugeicons_arrow_up_right_01,
@@ -51,6 +53,8 @@ const components: Record<string, Component> = {
   'hugeicons:star': I_hugeicons_star,
   'hugeicons:sun-03': I_hugeicons_sun_03,
   'simple-icons:github': I_simple_icons_github,
+  'simple-icons:roblox': I_simple_icons_roblox,
+  'simple-icons:youtube': I_simple_icons_youtube,
 }
 
 // Auto-loaded brand SVGs: { "gs:goat": "<svg ...>" }. Eager so it is a plain sync map.
