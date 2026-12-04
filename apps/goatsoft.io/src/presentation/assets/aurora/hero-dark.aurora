@@ -1,0 +1,90 @@
+{
+  "$schema": "https://aurora.goatsoft.io/schema/v1.json",
+  "format": "aurora",
+  "version": 1,
+  "name": "GOATsoft Midnight Summit",
+  "interactions": [
+    {
+      "type": "follow",
+      "smoothing": 0.72,
+      "decay": 1.2,
+      "bindings": [
+        { "layer": 0, "parameter": "offsetX", "input": "x", "amount": 0.01 },
+        { "layer": 0, "parameter": "offsetY", "input": "y", "amount": 0.006 },
+        { "layer": 1, "parameter": "offsetX", "input": "x", "amount": 0.025 },
+        { "layer": 1, "parameter": "offsetY", "input": "y", "amount": 0.015 },
+        { "layer": 2, "parameter": "offsetX", "input": "x", "amount": 0.045 },
+        { "layer": 2, "parameter": "offsetY", "input": "y", "amount": 0.025 },
+        { "layer": 3, "parameter": "offsetX", "input": "x", "amount": 0.075 },
+        { "layer": 3, "parameter": "offsetY", "input": "y", "amount": 0.04 }
+      ]
+    }
+  ],
+  "palette": [
+    "oklch(0.11 0.025 265)",
+    "oklch(0.18 0.045 255)",
+    "oklch(0.95 0.02 220)",
+    "oklch(0.78 0.17 175)",
+    "oklch(0.68 0.16 235)",
+    "oklch(0.58 0.18 290)",
+    "oklch(0.10 0.02 260)",
+    "oklch(0.22 0.04 255)",
+    "oklch(0.62 0.10 210)",
+    "oklch(0.06 0.012 260)",
+    "oklch(0.11 0.02 255)",
+    "oklch(0.42 0.09 190)"
+  ],
+  "layers": [
+    {
+      "type": "starfield",
+      "colors": [0, 1, 2],
+      "params": {
+        "seed": 9,
+        "density": 0.35,
+        "brightness": 0.85,
+        "meteors": 0.12
+      }
+    },
+    {
+      "type": "curtain",
+      "blend": "screen",
+      "colors": [3, 4, 5],
+      "params": {
+        "intensity": 0.85,
+        "base": 0.76,
+        "height": 0.78,
+        "rays": 0.65,
+        "cover": 0.18,
+        "glow": 0.55,
+        "tilt": -0.14,
+        "seed": 5
+      }
+    },
+    {
+      "type": "mountains",
+      "colors": [6, 7, 8],
+      "params": {
+        "height": 0.44,
+        "ridges": 3,
+        "peaks": 2,
+        "roughness": 0.52,
+        "seed": 11,
+        "haze": 0.62,
+        "mist": 0.24,
+        "rim": 0.45
+      }
+    },
+    {
+      "type": "treeline",
+      "colors": [9, 10, 11],
+      "params": {
+        "height": 0.15,
+        "density": 12,
+        "rows": 2,
+        "variation": 0.6,
+        "seed": 3,
+        "mist": 0.22
+      }
+    }
+  ]
+}

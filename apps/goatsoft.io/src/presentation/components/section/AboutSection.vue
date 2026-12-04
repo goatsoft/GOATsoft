@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { motion } from 'motion-v'
-const { organisation } = useBrand()
+import { AuroraBackground } from '@goatsoft/aurora-vue'
+import aboutDark from '@/presentation/assets/aurora/about-dark.aurora'
+import aboutLight from '@/presentation/assets/aurora/about-light.aurora'
+
+const { organisation, appearance } = useBrand()
 const { reveal } = useMotionPresets()
+const bgSrc = computed(() => (appearance.value === 'dark' ? aboutDark : aboutLight))
 </script>
 
 <template>
-  <section id="about" class="relative scroll-mt-24 py-24 sm:py-32">
-    <div class="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[70vh] -translate-y-1/2 [mask-image:linear-gradient(to_bottom,transparent,#000_25%,#000_75%,transparent)]" aria-hidden="true">
-      <AuroraCanvas hue="indigo" fade :intensity="0.22" :scale="0.9" :speed="0.05" :seed="11" :stretch="0.5" />
+  <section id="about" class="relative isolate scroll-mt-24 overflow-hidden py-24 sm:py-32">
+    <div class="pointer-events-none absolute inset-0 -z-10 opacity-75 [mask-image:linear-gradient(to_bottom,transparent,#000_18%,#000_82%,transparent)]" aria-hidden="true">
+      <AuroraBackground :src="bgSrc" />
     </div>
 
     <div class="mx-auto max-w-6xl px-6">

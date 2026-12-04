@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { organisation, year } = useBrand()
+import { AuroraBadge } from '@goatsoft/aurora-vue/badge'
+const { organisation, year, appearance } = useBrand()
 </script>
 
 <template>
@@ -8,12 +9,16 @@ const { organisation, year } = useBrand()
       <div>
         <BrandMark size="sm" />
         <p class="mt-3 max-w-xs text-pretty text-sm text-muted-foreground">{{ organisation.tagline }}</p>
+        <div class="mt-5">
+          <AuroraBadge :theme="appearance" target="_blank" rel="noopener" />
+        </div>
       </div>
 
       <div>
         <h4 class="text-sm font-semibold">Company</h4>
         <ul class="mt-3 space-y-2 text-sm text-muted-foreground">
           <li><a href="#projects" class="hover:text-foreground">Projects</a></li>
+          <li><a href="#roblox" class="hover:text-foreground">Roblox</a></li>
           <li><a href="#about" class="hover:text-foreground">About</a></li>
           <li><a href="#open-source" class="hover:text-foreground">Open source</a></li>
           <li><a href="#privacy" class="hover:text-foreground">Privacy</a></li>

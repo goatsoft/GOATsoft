@@ -18,6 +18,7 @@ export interface Organisation {
   readonly name: string
   readonly githubHandle: string
   readonly githubUrl: string
+  readonly youtubeUrl: string
   readonly tagline: string
   readonly headline: string
   readonly mission: string
@@ -31,10 +32,11 @@ export const ORGANISATION: Organisation = {
   name: 'GOATsoft',
   githubHandle: 'goatsoft',
   githubUrl: 'https://github.com/goatsoft',
+  youtubeUrl: 'https://www.youtube.com/@GOATsoft',
   tagline: 'GOATed software, built in the open.',
   headline: 'Climb to new heights',
   mission:
-    'GOATsoft designs and ships native macOS software that respects the people who use it: private by default, fast on your hardware, and open source with no hidden agendas.',
+    'GOATsoft designs and ships native macOS software, WebGPU graphics tools, and Roblox frameworks and experiences: private by default, fast on your hardware, and built in the open.',
   location: 'Australia',
   contactEmail: 'baa@goatapp.dev',
   pillars: [
@@ -45,12 +47,12 @@ export const ORGANISATION: Organisation = {
     },
     {
       title: 'Native first',
-      summary: 'We build for the platform, not around it. Swift on the Mac, WebGPU in the browser, and the frameworks each one does best.',
+      summary: 'We build for the platform, not around it. Swift on the Mac, WebGPU in the browser, and Luau on Roblox.',
       icon: 'cpu',
     },
     {
       title: 'Open source',
-      summary: 'Every product ships with its source, its decisions and its licences. Issues, discussions and pull requests are the front door.',
+      summary: 'The source code and licences are public on GitHub. File an issue, fork a repo, or open a pull request.',
       icon: 'code',
     },
     {
@@ -61,7 +63,10 @@ export const ORGANISATION: Organisation = {
   ],
   links: [
     { label: 'GitHub', href: 'https://github.com/goatsoft', external: true },
+    { label: 'YouTube', href: 'https://www.youtube.com/@GOATsoft', external: true },
     { label: 'GOAT for Mac', href: 'https://goatapp.dev', external: true },
+    { label: 'Aurora', href: 'https://aurora.goatsoft.io', external: true },
+    { label: 'Lucy for Roblox', href: 'https://lucy.goatsoft.io', external: true },
     { label: 'Documentation', href: 'https://goatherd.dev', external: true },
   ],
 }

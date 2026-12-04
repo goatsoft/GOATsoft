@@ -1,0 +1,72 @@
+{
+  "$schema": "https://aurora.goatsoft.io/schema/v1.json",
+  "format": "aurora",
+  "version": 1,
+  "name": "Skyline day",
+  "palette": [
+    "oklch(0.58 0.13 244)",
+    "oklch(0.75 0.10 224)",
+    "oklch(0.90 0.06 202)",
+    "oklch(0.88 0.03 225)",
+    "oklch(0.96 0.015 215)",
+    "oklch(1.0 0.0 0)",
+    "oklch(0.28 0.06 252)",
+    "oklch(0.52 0.07 240)",
+    "oklch(0.93 0.05 205)",
+    "oklch(0.80 0.10 315)",
+    "oklch(0.30 0.07 244)",
+    "oklch(0.56 0.09 226)",
+    "oklch(0.92 0.04 205)"
+  ],
+  "layers": [
+    {
+      "type": "linear-gradient",
+      "colors": [0, 1, 2],
+      "params": {
+        "angle": 180,
+        "stops": 3
+      }
+    },
+    {
+      "type": "clouds",
+      "colors": [3, 4, 5],
+      "params": {
+        "sky": 0,
+        "coverage": 0.32,
+        "softness": 0.68,
+        "light": 0.74,
+        "scale": 1.4,
+        "speed": 0.2,
+        "seed": 9
+      }
+    },
+    {
+      "type": "skyline",
+      "colors": [6, 7, 8, 9],
+      "params": {
+        "rows": 4,
+        "density": 5.5,
+        "height": 0.58,
+        "spires": 0.55,
+        "windows": 0.48,
+        "rim": 0.85,
+        "haze": 0.55,
+        "seed": 21
+      }
+    },
+    {
+      "type": "harbor",
+      "colors": [10, 11, 12],
+      "params": {
+        "horizon": 0.26,
+        "reflections": 0.85,
+        "columns": 13,
+        "ripples": 1.0,
+        "chop": 0.38,
+        "shoreline": 0.7,
+        "speed": 0.3,
+        "seed": 21
+      }
+    }
+  ]
+}
